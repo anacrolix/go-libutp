@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.6.0 — 2026-12-02
 
 - **Breaking**: log through `log/slog`. `Logger` and the `WithLogger` option now take a
   `*slog.Logger` instead of an `anacrolix/log.Logger`. The package-level `Logger` starts out nil,
@@ -16,6 +16,11 @@
   `github.com/anacrolix/go-utp`, and `github.com/anacrolix/go-libutp/purego` is now
   `github.com/anacrolix/go-utp/purego`. This module is unchanged as a libutp wrapper
 - CI: the `purego` job moved with them, along with `just test-purego` and `just test-nocgo`
+- `Socket.SetDeadline`, `SetReadDeadline` and `SetWriteDeadline` return `errors.ErrUnsupported`
+  instead of panicking, so a `*Socket` can be handed to code written for any `net.PacketConn`
+  (#40, `62be998`). Thanks to @james-lawrence
+- Tests use go-quicktest/qt instead of frankban/quicktest and testify, and
+  `TestMaxExpiryTimerMath` now actually checks its property (#37, `de36e94`, `60c67fd`)
 
 ## v1.5.1 — 2026-08-17
 
